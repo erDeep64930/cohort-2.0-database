@@ -1,24 +1,24 @@
 const express = require("express");
 const app = express();
 const mongoose = require("mongoose")
+const noteModel = require("./models/notes.model")
 
 // 1. Middleware (Zaroori hai taaki Postman se JSON data aa sake)
+//  req.body ke andar ise se ata h data
 app.use(express.json());
 
 const notes = [];
 
-const connectToDb =()=>{
-mongoose.connect("mongodb+srv://erdeep64930_db_user:gSJp2xPtHzShA2OS@cluster0.obfwfw2.mongodb.net/notes")
-.then(()=>{
-  console.log("connected to dB")
-})
-}
 
-connectToDb()
 
 // 2. POST method - Naya note create karne ke liye
-app.post("/notes", (req, res) => {
-  notes.push(req.body);
+app.post("/notes", async (req, res) => {
+
+  const {title,description}= req.body
+  const note = await noteModel.create({
+    title,description
+  })
+  // notes.push(req.body);
   res.status(201).json({
     message: "Note created successfully",
   });
