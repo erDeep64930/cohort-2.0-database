@@ -7,6 +7,15 @@ app.use(express.json());
 
 const notes = [];
 
+const connectToDb =()=>{
+mongoose.connect("mongodb+srv://erdeep64930_db_user:gSJp2xPtHzShA2OS@cluster0.obfwfw2.mongodb.net/notes")
+.then(()=>{
+  console.log("connected to dB")
+})
+}
+
+connectToDb()
+
 // 2. POST method - Naya note create karne ke liye
 app.post("/notes", (req, res) => {
   notes.push(req.body);
