@@ -35,9 +35,14 @@ app.get("/notes",async (req, res) => {
 });
 
 // 4. PATCH method - Note update karne ke liye
-app.patch("/notes/:index", (req, res) => {
-  const index = req.params.index;
-  notes[index].description = req.body.description;
+app.patch("/notes/:id", async(req, res) => {
+  
+  const id = req.params.id;
+
+  const description = req.body
+  notes[id].description = req.body.description;
+
+ await noteModel.findByIdAndUpdate(id,{description})
 
   res.status(200).json({
     message: "Note updated successfully",
@@ -45,9 +50,12 @@ app.patch("/notes/:index", (req, res) => {
 });
 
 // 5. DELETE method - Note delete karne ke liye
-app.delete("/notes/:index", (req, res) => {
-  const index = req.params.index;
-  delete notes[index];
+app.delete("/notes/:id", async(req, res) => {
+  const id = req.params.id
+  console.log(id);
+
+  await noteModel.findByIdAndDelete(id)
+  delete notes[id];
 
   res.status(200).json({
     message: "Note deleted successfully",
