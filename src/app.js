@@ -25,9 +25,12 @@ app.post("/notes", async (req, res) => {
 });
 
 // 3. GET method - Saare notes dekhne ke liye
-app.get("/notes", (req, res) => {
+app.get("/notes",async (req, res) => {
+ const notes= await noteModel.find()
+
   res.status(200).json({
     notes: notes,
+    message:"notes fetched successfully",
   });
 });
 

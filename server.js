@@ -1,10 +1,10 @@
 const app = require("./src/app"); // Apne app.js ka sahi path check kar lein
 const connectToDb =require("./src/config/database")
 
+require("dotenv").config()
 
 // database connected
 
-require("dotenv").config()
 
 connectToDb()
 
