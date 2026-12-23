@@ -2,6 +2,7 @@ const express = require("express");
 const app = express();
 const mongoose = require("mongoose")
 const noteModel = require("./models/notes.model")
+var cors = require('cors')
 
 // 1. Middleware (Zaroori hai taaki Postman se JSON data aa sake)
 //  req.body ke andar ise se ata h data
