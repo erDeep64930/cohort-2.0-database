@@ -7,6 +7,10 @@ const noteModel = require("./models/notes.model")
 //  req.body ke andar ise se ata h data
 app.use(express.json());
 
+// cross origin -cors
+
+app.use(cors())
+
 const notes = [];
 
 
