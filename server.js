@@ -4,6 +4,8 @@ const connectToDb =require("./src/config/database")
 
 // database connected
 
+require("dotenv").config()
+
 connectToDb()
 
 app.listen(3000, () => {
